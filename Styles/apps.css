@@ -1,0 +1,150 @@
+:root{
+  --bg:#10281d;
+  --bg-deep:#0c2017;
+  --card:#1f5c3d;
+  --card-hover:#256b47;
+  --ico-bg:#10281d;
+  --edge:#7cb784;
+  --gold:#e8b34b;
+  --cream:#f5f0e4;
+  --muted:#c9d6c8;
+  --pad:clamp(16px,6vw,32px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--bg);color:var(--cream);
+  font-family:'Inter','Noto Sans Kannada',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;
+}
+[lang="kn"],.card-kn{font-family:'Noto Sans Kannada','Inter',sans-serif}
+form{min-height:100%}
+svg{display:block}
+
+/* ---------- Mobile first ---------- */
+.apps{
+  min-height:100vh;min-height:100dvh;
+  max-width:520px;margin:0 auto;
+  padding:max(24px,env(safe-area-inset-top)) var(--pad) max(20px,env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;
+}
+
+/* top bar */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:clamp(8px,2vh,20px)}
+.dept{display:flex;align-items:center;gap:10px;min-width:0;font-size:clamp(12px,3.4vw,15px)}
+.dept-icon{width:clamp(18px,5vw,22px);height:auto;flex:none;color:var(--gold)}
+.dept-text{color:#d9d2bf;line-height:1.3}
+.logout{
+  flex:none;width:44px;height:44px;border-radius:12px;
+  display:grid;place-items:center;
+  border:1.5px solid var(--edge);color:var(--cream);background:transparent;
+  cursor:pointer;text-decoration:none;
+  transition:background-color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.logout svg{width:22px;height:22px}
+.logout:hover{background:rgba(124,183,132,.16)}
+
+/* intro */
+.intro{margin-top:clamp(20px,4vh,36px)}
+.eyebrow{
+  color:var(--gold);font-weight:600;
+  font-size:clamp(13px,3.6vw,15px);letter-spacing:.3em;
+}
+.intro-text{margin-top:8px;font-size:clamp(14px,4vw,17px);line-height:1.45;color:var(--cream)}
+
+/* grid */
+.grid{
+  margin-top:clamp(16px,3vh,24px);
+  display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,3.4vw,16px);
+}
+.card{
+  display:flex;flex-direction:column;justify-content:flex-end;
+  min-height:clamp(120px,36vw,150px);
+  padding:clamp(14px,4.4vw,18px);
+  background:var(--card);
+  border:1.5px solid var(--edge);border-radius:20px;
+  color:var(--cream);text-decoration:none;
+  transition:transform .15s ease,background-color .15s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.card:hover{background:var(--card-hover)}
+.card:active{transform:scale(.98)}
+.card:focus-visible,.logout:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+
+.ico{
+  width:clamp(38px,11vw,44px);height:clamp(38px,11vw,44px);
+  border-radius:12px;background:var(--ico-bg);color:var(--cream);
+  display:grid;place-items:center;margin-bottom:auto;flex:none;
+}
+.ico svg{width:55%;height:55%}
+.card-kn{margin-top:clamp(14px,4vw,20px);font-size:clamp(17px,5vw,20px);font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.card-en{margin-top:4px;font-size:clamp(12px,3.4vw,14px);color:var(--muted);letter-spacing:.02em}
+
+/* wide gold card */
+.card-wide{
+  grid-column:1 / -1;
+  flex-direction:row;align-items:center;justify-content:flex-start;gap:clamp(12px,4vw,18px);
+  min-height:0;
+  background:var(--gold);border-color:var(--gold);color:#13281d;
+}
+.card-wide:hover{background:#f0bf5e}
+.card-wide .ico{margin:0;width:clamp(44px,13vw,52px);height:clamp(44px,13vw,52px);color:var(--cream)}
+.wide-text{display:flex;flex-direction:column;flex:1;min-width:0}
+.card-wide .card-kn{margin-top:0;font-size:clamp(16px,4.6vw,19px)}
+.card-wide .card-en{margin-top:6px;color:#13281d;font-weight:500}
+.chev{width:22px;height:22px;flex:none}
+
+/* officer footer */
+.officer{
+  margin-top:auto;
+  padding-top:clamp(16px,2.5vh,20px);
+  border-top:1px solid rgba(124,183,132,.3);
+  display:flex;align-items:center;gap:14px;
+}
+.apps .grid{margin-bottom:clamp(28px,8vh,72px)}
+.avatar{
+  width:clamp(42px,12vw,48px);height:clamp(42px,12vw,48px);border-radius:50%;
+  background:var(--card);border:1.5px solid var(--edge);color:var(--cream);
+  display:grid;place-items:center;flex:none;
+}
+.avatar svg{width:52%;height:52%}
+.officer-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.officer-name{font-weight:600;font-size:clamp(14px,4vw,16px);color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.officer-role{font-size:clamp(11px,3.2vw,13px);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* very small phones */
+@media (max-width:340px){
+  .card-kn{font-size:16px}
+  .dept-text{font-size:11px}
+}
+
+/* ---------- Tablets ---------- */
+@media (min-width:600px){
+  .apps{max-width:680px}
+  .card{min-height:170px}
+  .card-wide{min-height:0;padding:20px 24px}
+}
+
+/* ---------- Desktop: four cards in one row ---------- */
+@media (min-width:960px){
+  body{background:radial-gradient(1200px 700px at 30% 20%,#17402d 0%,var(--bg) 60%,var(--bg-deep) 100%)}
+  .apps{max-width:1080px;padding:32px 48px 28px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:20px}
+  .card{min-height:200px;padding:22px}
+  .card-wide{grid-column:1 / -1;padding:22px 28px}
+  .intro-text{font-size:18px}
+  .apps .grid{margin-bottom:48px}
+}
+
+/* short landscape phones */
+@media (max-height:520px) and (orientation:landscape){
+  .apps{max-width:none}
+  .grid{grid-template-columns:repeat(4,1fr)}
+  .card{min-height:110px}
+  .apps .grid{margin-bottom:20px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .card,.logout{transition:none}
+}
